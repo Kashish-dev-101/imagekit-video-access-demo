@@ -1,0 +1,15 @@
+# Netlify: serve public/ as the site and send /api/* to the Express app (netlify/functions/api.js).
+# Set the environment variables from .env.example in Site configuration → Environment variables.
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/api/:splat"
+  status = 200
+  force = true

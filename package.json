@@ -1,0 +1,17 @@
+{
+  "name": "imagekit-video-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Video on ImageKit: upload, access-checked playback and the ImageKit video player",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "serverless-http": "^3.2.0"
+  }
+}

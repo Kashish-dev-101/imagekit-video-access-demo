@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video on ImageKit · Demo</title>
+    <link rel="stylesheet" href="https://unpkg.com/@imagekit/video-player@1.0.0-beta.9/dist/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="topstrip">
+      Demo environment · Video powered by ImageKit · Sample users and data only
+    </div>
+
+    <header class="header">
+      <div class="wordmark">Intranet <span class="wordmark-tag">video demo</span></div>
+      <form class="search" id="search-form" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input type="search" id="search-input" placeholder="Search videos by what is said in them" aria-label="Search videos by what is said in them" />
+      </form>
+      <div class="user-switch">
+        <label for="user-select">Signed in as</label>
+        <select id="user-select"></select>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="sidebar" aria-label="Main">
+        <button class="nav-item" data-destination="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+          Home feed
+        </button>
+        <div class="nav-heading">Sites</div>
+        <button class="nav-item" data-destination="site-a">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+          Sales Kick-off
+          <span class="badge">Private</span>
+        </button>
+      </nav>
+
+      <main class="main">
+        <div class="breadcrumb" id="breadcrumb">Home feed</div>
+        <h1 id="page-title">Home feed</h1>
+        <p class="page-meta" id="page-meta"></p>
+
+        <div class="note" id="access-note" hidden></div>
+
+        <section class="card composer" id="composer">
+          <div class="composer-row">
+            <div class="avatar" id="composer-avatar"></div>
+            <div class="composer-body">
+              <div class="composer-title">Share a video</div>
+              <div class="composer-sub" id="composer-sub"></div>
+            </div>
+          </div>
+          <div class="composer-actions">
+            <label class="file-pick">
+              <input type="file" id="file-input" accept="video/*" />
+              <span id="file-label">Choose a video</span>
+            </label>
+            <button class="btn-primary" id="upload-btn">Post video</button>
+          </div>
+          <div class="progress" id="progress" hidden><div class="progress-bar" id="progress-bar"></div></div>
+          <div class="status" id="upload-status"></div>
+        </section>
+
+        <section class="card search-results" id="search-results" hidden></section>
+        <section id="feed" class="feed"></section>
+      </main>
+
+      <aside class="activity" aria-label="Behind the scenes">
+        <div class="activity-head">
+          <h2>Behind the scenes</h2>
+          <label class="toggle"><input type="checkbox" id="tech-toggle" /> Technical</label>
+        </div>
+        <p class="activity-sub">What the app and the backend decided, as it happens.</p>
+
+        <div class="setting">
+          <label for="ttl-select">Signed link lifetime</label>
+          <select id="ttl-select">
+            <option value="60">1 minute</option>
+            <option value="300" selected>5 minutes</option>
+            <option value="3600">1 hour</option>
+          </select>
+        </div>
+
+        <details class="player-settings" open>
+          <summary>Player features</summary>
+          <p class="activity-sub">Set by the app when it starts the player, so each customer or page can have its own set. Changing one reloads the players.</p>
+          <div class="setting">
+            <label for="lang-select">Viewer's language</label>
+            <select id="lang-select">
+              <option value="">Original (no translation)</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="hi">Hindi</option>
+              <option value="ja">Japanese</option>
+            </select>
+          </div>
+          <div class="feature-list" id="feature-list">
+            <label><input type="checkbox" data-feature="captions" checked /> AI captions</label>
+            <label><input type="checkbox" data-feature="highlightWords" checked /> Word-by-word highlight</label>
+            <label><input type="checkbox" data-feature="chapters" checked /> AI chapters</label>
+            <label><input type="checkbox" data-feature="speeds" checked /> Playback speed 0.25x–2x</label>
+            <label><input type="checkbox" data-feature="seekThumbnails" checked /> Seek preview thumbnails</label>
+            <label><input type="checkbox" data-feature="hotkeys" checked /> Keyboard shortcuts</label>
+            <label><input type="checkbox" data-feature="logo" checked /> Company logo in player</label>
+            <label><input type="checkbox" data-feature="lightSkin" /> Light skin</label>
+            <label><input type="checkbox" data-feature="floating" /> Mini player on scroll</label>
+            <label><input type="checkbox" data-feature="hideContextMenu" checked /> Hide right-click menu</label>
+            <label><input type="checkbox" data-feature="download" checked /> Download button</label>
+          </div>
+          <p class="hint" id="hotkey-hint">Shortcuts (click the player first): Space/K play · ←/→ seek 10 s (built in) · M mute · F full screen · C captions · Shift+&lt;/&gt; speed</p>
+        </details>
+
+        <div class="last-link" id="last-link" hidden>
+          <div class="last-link-label">Last signed video link</div>
+          <div class="last-link-meta" id="last-link-meta"></div>
+          <button class="btn-secondary" id="copy-link">Copy link</button>
+          <a class="btn-secondary" id="open-link" target="_blank" rel="noopener">Open in new tab</a>
+        </div>
+
+        <div class="log" id="log"></div>
+      </aside>
+    </div>
+
+    <!-- Edit thumbnail: shown to people who can edit the video (site members, or the uploader on the home feed) -->
+    <dialog class="thumb-dialog" id="thumb-dialog">
+      <form method="dialog" class="thumb-form" id="thumb-form">
+        <div class="thumb-head">
+          <h2>Edit video thumbnail</h2>
+          <button class="btn-secondary" value="cancel" formnovalidate>Close</button>
+        </div>
+        <p class="thumb-file" id="thumb-file"></p>
+
+        <fieldset class="thumb-modes">
+          <label><input type="radio" name="mode" value="auto" /> Automatic (first frame)</label>
+          <label><input type="radio" name="mode" value="frame" /> Pick a frame</label>
+          <label><input type="radio" name="mode" value="image" /> Upload your own image</label>
+        </fieldset>
+
+        <div class="thumb-row" id="thumb-frame-row">
+          <input type="range" id="thumb-seconds" min="0" step="1" value="0" />
+          <span class="thumb-time" id="thumb-time">0:00</span>
+        </div>
+        <div class="thumb-row" id="thumb-image-row">
+          <label class="btn-secondary"><input type="file" id="thumb-file-input" accept="image/*" hidden /> Choose image</label>
+          <span class="thumb-upload-status" id="thumb-upload-status">JPG, PNG or WebP. Stored next to the video, with the same privacy.</span>
+        </div>
+
+        <div class="thumb-row">
+          <label>Tile shape
+            <select id="thumb-shape">
+              <option value="16-9">16:9 (carousel)</option>
+              <option value="1-1">1:1 (tile)</option>
+              <option value="4-5">4:5 (portrait card)</option>
+            </select>
+          </label>
+          <label id="thumb-focus-label">Keep in view
+            <select id="thumb-focus">
+              <option value="center">Center</option>
+              <option value="top">Top</option>
+              <option value="bottom">Bottom</option>
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+            </select>
+          </label>
+          <span class="thumb-smart" id="thumb-smart">Smart crop keeps the main subject in view</span>
+        </div>
+
+        <div class="thumb-previews">
+          <figure><figcaption>Player poster</figcaption><div class="thumb-poster"><img id="thumb-poster-img" alt="" /></div></figure>
+          <figure><figcaption>Tile</figcaption><div class="thumb-tile-frame"><img id="thumb-tile-img" alt="" /></div></figure>
+        </div>
+        <p class="thumb-note" id="thumb-note"></p>
+        <pre class="thumb-urls" id="thumb-urls"></pre>
+
+        <div class="thumb-actions">
+          <button class="btn-primary" id="thumb-save" value="save">Save thumbnail</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
